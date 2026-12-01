@@ -1,6 +1,6 @@
-# YOLOv8-ACU reproduction
+# YOLOv8-ACU
 
-An independent implementation of [YOLOv8-ACU](https://doi.org/10.3389/fnbot.2024.1355857), the facial keypoint detection model described by Yuan and colleagues in *Frontiers in Neurorobotics* (2024). It uses the paper's YOLOv8n pose graph, ECA after SPPF, GSConv and VoV-GSCSP in the neck, and GIoU for bounding-box regression. The other YOLOv8 pose loss terms are inherited from Ultralytics.
+Project repository for [YOLOv8-ACU: improved YOLOv8-pose for facial acupoint detection](https://doi.org/10.3389/fnbot.2024.1355857), by Zijian Yuan and colleagues in *Frontiers in Neurorobotics* (2024). The code implements the YOLOv8n pose graph with ECA after SPPF, GSConv and VoV-GSCSP in the neck, and GIoU for bounding-box regression. The remaining pose loss terms come from Ultralytics.
 
 ## Install
 
@@ -39,7 +39,7 @@ yolov8-acu convert-labelme annotations/train datasets/acupoints/labels/train
 yolov8-acu convert-labelme annotations/val datasets/acupoints/labels/val
 ```
 
-Acupoint-I in the paper uses an 80/20 training and validation split of 608 annotated frontal images selected from WIDER Face. Acupoint-II is a separate test set of 236 images. This repository contains the implementation and dataset format. The authors' original annotations, split manifests, and weights are needed to reproduce their reported results.
+Acupoint-I in the paper uses an 80/20 training and validation split of 608 annotated frontal images selected from WIDER Face. Acupoint-II is a separate test set of 236 images. To rerun the reported experiments, use the original annotations and split manifests.
 
 ## Train, evaluate, and predict
 
@@ -49,7 +49,7 @@ yolov8-acu val --data acupoints.yaml --weights runs/pose/acu/weights/best.pt --s
 yolov8-acu predict --weights runs/pose/acu/weights/best.pt --source path/to/image.jpg --save
 ```
 
-The training defaults follow the paper for 75 epochs, batch size 4, AdamW, initial learning rate 0.01, momentum 0.937, and training from scratch. The 640-pixel input, Ultralytics 8.3.70 defaults for remaining options, and Slim-neck channel widths and kernels are reconstruction choices. The VoV-GSCSP branch follows the shared projection and skip concatenation in Figure 4. Evaluation reports box and pose metrics separately. Inference outputs boxes and named keypoint triples `[x, y, confidence]` in image coordinates.
+The training defaults follow the paper for 75 epochs, batch size 4, AdamW, initial learning rate 0.01, momentum 0.937, and training from scratch. This release uses 640-pixel inputs and Ultralytics 8.3.70 defaults for the remaining training options. The VoV-GSCSP branch follows the shared projection and skip concatenation in Figure 4. Evaluation reports box and pose metrics separately. Inference outputs boxes and named keypoint triples `[x, y, confidence]` in image coordinates.
 
 Run `python tests/smoke.py` for a CPU check using generated markers. It covers LabelMe conversion, a short training run, evaluation, and checkpoint-based inference.
 
@@ -60,4 +60,4 @@ This implementation is for research. Use it with images you have permission to p
 - Yuan et al. [YOLOv8-ACU: improved YOLOv8-pose for facial acupoint detection](https://doi.org/10.3389/fnbot.2024.1355857).
 - Wang et al. [ECA-Net: Efficient Channel Attention for Deep Convolutional Neural Networks](https://openaccess.thecvf.com/content_CVPR_2020/html/Wang_ECA-Net_Efficient_Channel_Attention_for_Deep_Convolutional_Neural_Networks_CVPR_2020_paper.html).
 - Li et al. [Slim-neck by GSConv](https://arxiv.org/abs/2206.02424).
-- [Ultralytics 8.3.70](https://github.com/ultralytics/ultralytics/tree/v8.3.70), used under AGPL-3.0. See [LICENSE](LICENSE) for this reproduction.
+- [Ultralytics 8.3.70](https://github.com/ultralytics/ultralytics/tree/v8.3.70), used under AGPL-3.0. See [LICENSE](LICENSE) for this project.

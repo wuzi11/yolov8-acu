@@ -1,1 +1,1 @@
-"""YOLOv8-ACU reproduction package."""
+"""YOLOv8-ACU facial acupoint detection package."""

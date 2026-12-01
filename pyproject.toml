@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "yolov8-acu"
 version = "0.1.0"
-description = "Independent reproduction of YOLOv8-ACU for facial keypoint research"
+description = "YOLOv8-ACU: improved YOLOv8-pose for facial acupoint detection"
 readme = "README.md"
 requires-python = ">=3.10,<3.13"
 license = "AGPL-3.0-only"

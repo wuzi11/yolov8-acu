@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 # The printed codes and left-to-right numbering follow Figure 5, which is
-# the annotation convention for this reproduction.
+# the annotation convention used in this project.
 POINT_TYPES = ("BL2", "EX-HN4", "EX-HN5", "ST2", "ST7", "SI18", "LI20", "LI19", "ST6", "ST4", "EX-HN19")
 KEYPOINTS = tuple(f"{code}_{side}" for code in POINT_TYPES for side in ("image_left", "image_right"))
 FLIP_INDEX = tuple(index ^ 1 for index in range(len(KEYPOINTS)))
