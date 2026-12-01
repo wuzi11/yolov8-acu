@@ -1,0 +1,10 @@
+# Set an absolute path to your annotated dataset.
+path: /absolute/path/to/acupoints
+train: images/train
+val: images/val
+# Uncomment when the independent test split is available.
+# test: images/test
+names:
+  0: face
+kpt_shape: [22, 3]
+flip_idx: [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14, 17, 16, 19, 18, 21, 20]

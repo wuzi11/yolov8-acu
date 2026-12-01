@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yolov8-acu"
+version = "0.1.0"
+description = "Independent reproduction of YOLOv8-ACU for facial keypoint research"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = "AGPL-3.0-only"
+dependencies = [
+    "numpy==1.26.4",
+    "opencv-python==4.11.0.86",
+    "torch==2.6.0",
+    "torchvision==0.21.0",
+    "ultralytics==8.3.70",
+]
+
+[project.scripts]
+yolov8-acu = "yolov8_acu.cli:main"
+
+[tool.setuptools]
+packages = ["yolov8_acu"]
+
+[tool.setuptools.package-data]
+yolov8_acu = ["*.yaml"]

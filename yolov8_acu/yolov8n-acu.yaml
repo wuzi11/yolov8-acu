@@ -1,0 +1,34 @@
+# Adapted from the Ultralytics YOLOv8n pose graph (AGPL-3.0).
+# Identity, C2f and neck Conv slots are replaced by ACUPoseModel.
+nc: 1
+kpt_shape: [22, 3]
+depth_multiple: 0.33
+width_multiple: 0.25
+
+backbone:
+  - [-1, 1, Conv, [64, 3, 2]]
+  - [-1, 1, Conv, [128, 3, 2]]
+  - [-1, 3, C2f, [128, true]]
+  - [-1, 1, Conv, [256, 3, 2]]
+  - [-1, 6, C2f, [256, true]]
+  - [-1, 1, Conv, [512, 3, 2]]
+  - [-1, 6, C2f, [512, true]]
+  - [-1, 1, Conv, [1024, 3, 2]]
+  - [-1, 3, C2f, [1024, true]]
+  - [-1, 1, SPPF, [1024, 5]]
+  - [-1, 1, nn.Identity, []] # 10: ECA after SPPF
+
+head:
+  - [-1, 1, nn.Upsample, [null, 2, nearest]]
+  - [[-1, 6], 1, Concat, [1]]
+  - [-1, 3, C2f, [512]] # 13: VoV-GSCSP
+  - [-1, 1, nn.Upsample, [null, 2, nearest]]
+  - [[-1, 4], 1, Concat, [1]]
+  - [-1, 3, C2f, [256]] # 16: VoV-GSCSP (P3)
+  - [-1, 1, Conv, [256, 3, 2]] # 17: GSConv
+  - [[-1, 13], 1, Concat, [1]]
+  - [-1, 3, C2f, [512]] # 19: VoV-GSCSP (P4)
+  - [-1, 1, Conv, [512, 3, 2]] # 20: GSConv
+  - [[-1, 9], 1, Concat, [1]] # Figure 2 routes raw SPPF here
+  - [-1, 3, C2f, [1024]] # 22: VoV-GSCSP (P5)
+  - [[16, 19, 22], 1, Pose, [nc, kpt_shape]]
