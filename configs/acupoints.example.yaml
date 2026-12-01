@@ -1,3 +1,4 @@
+# YOLOv8-ACU paper dataset configuration.
 # Set an absolute path to your annotated dataset.
 path: /absolute/path/to/acupoints
 train: images/train

@@ -1,4 +1,4 @@
-"""Exercise the CLI with generated markers. Run with `python tests/smoke.py`."""
+"""Smoke test for the YOLOv8-ACU paper project. Run `python tests/smoke.py`."""
 
 import json
 import os

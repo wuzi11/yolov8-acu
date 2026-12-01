@@ -1,4 +1,4 @@
-"""Command-line interface for conversion, training, evaluation and inference."""
+"""YOLOv8-ACU commands for annotation conversion, training, evaluation and inference."""
 
 import argparse
 import json

@@ -1,4 +1,4 @@
-"""ECA, Slim-neck and GIoU integration for Ultralytics 8.3.70."""
+"""YOLOv8-ACU model with ECA, Slim-neck and GIoU on Ultralytics 8.3.70."""
 
 import math
 from pathlib import Path

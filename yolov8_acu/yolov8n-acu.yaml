@@ -1,3 +1,4 @@
+# Model graph for the YOLOv8-ACU paper.
 # Adapted from the Ultralytics YOLOv8n pose graph (AGPL-3.0).
 # Identity, C2f and neck Conv slots are replaced by ACUPoseModel.
 nc: 1
